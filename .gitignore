@@ -1,0 +1,26 @@
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local data files (keep raw CSVs out of git)
+*.csv
+*.parquet
+data/
+
+# Credentials & local config
+.env
+*.pem
+*.key
+connections.toml
+config.toml
+
+# Power BI temp/backup files
+~$*
+*.pbix.bak
