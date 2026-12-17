@@ -1,6 +1,6 @@
-# Dublin Bikes Data Pipeline (Snowflake + Power BI)
+# Dublin Bikes Data Pipeline (Snowflake + Power BI + QGIS)
 
-A data engineering project I built in Snowflake to take 6 months of Dublin Bikes station status CSVs (Jan–Jun 2026), clean and validate the readings, model them into a star schema, and visualise station availability in Power BI.
+A data engineering project I built in Snowflake to take 6 months of Dublin Bikes station status CSVs (Jan–Jun 2026), clean and validate the readings, model them into a star schema, and visualise station availability in Power BI and QGIS.
 
 ## Project Structure
 
@@ -9,8 +9,10 @@ A data engineering project I built in Snowflake to take 6 months of Dublin Bikes
 - [`describe.sql`](describe.sql) — quick check of the inferred column names and data types in `station_status_raw`
 - [`star_schema.sql`](star_schema.sql) — builds the cleaned view, dimension tables, quality-checked quarantine table, and fact table
 - [`checks.sql`](checks.sql) — sanity checks and initial weekday/time-band analysis
+- [`station_map.sql`](station_map.sql) — aggregates average % full per station with lat/lon for mapping in QGIS
 - [`dublin_bikes_dashboard.pbix`](dublin_bikes_dashboard.pbix) — Power BI dashboard connected to the `mart` schema
-- `screenshots/` — query outputs and dashboard screenshots
+- [`dublin_bikes_map.qgz`](dublin_bikes_map.qgz) — QGIS project mapping station availability across Dublin
+- `screenshots/` — query outputs, Power BI dashboard, and QGIS map screenshots
 
 ---
 
@@ -89,3 +91,14 @@ I connected Power BI to the `dublin_bikes.mart` star schema to explore usage pat
 - Identified the **10 emptiest stations** on average, led by **Fitzwilliam Square East (8.7%)**, **Hardwicke Place (10.5%)**, and **Mountjoy Square East (11.1%)**
 
 ![Power BI Dublin Bikes Dashboard](screenshots/05_powerbi_dashboard.png)
+
+---
+
+## Step 6: Spatial Station Map in QGIS (`station_map.sql`, `dublin_bikes_map.qgz`)
+
+To see how station fullness varies geographically across the city, I ran [`station_map.sql`](station_map.sql) to aggregate one row per station version with `lat`, `lon`, `capacity`, `readings`, and `avg_pct_full`, exported the result to CSV, and plotted it in QGIS over an OpenStreetMap basemap (`dublin_bikes_map.qgz`):
+
+- Stations along the Liffey and central transit hubs (such as Heuston, Connolly, and Tara Street) stay fuller on average (**43–70%**)
+- Outer northside and southside stations (around Phibsborough, Grangegorman, and Fitzwilliam/Portobello) tend to sit much emptier (**9–32%**)
+
+![QGIS Dublin Bikes Station Map](screenshots/06_qgis_station_map.png)
